@@ -1,14 +1,63 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Progetti di ricerca</title>
+  <title>Research projects</title>
   <link rel="stylesheet" href="home.css">
+  <style>
+    * { box-sizing: border-box; }
+    .back { color: #e2f5ff; }
+    .back:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
+    .research-page { max-width: 800px; margin: 3rem auto; }
+    .page-title { margin-bottom: 3rem; text-align: center; }
+    .page-title h1 {
+      margin: 0.6rem 0;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      line-height: 1;
+      text-transform: uppercase;
+      text-shadow: 3px 3px #142c41;
+    }
+
+    .project {
+      padding: 1.5rem;
+      color: #20394a;
+      background: #fffdf3;
+      outline: 1px dotted white;
+      outline-offset: 5px;
+      box-shadow: 7px 7px #18394d;
+      line-height: 1.5;
+    }
+
+    .tag { color: #995038; text-transform: uppercase; }
+    .project h2 { margin: 0.4rem 0; font-size: 2.5rem; font-weight: normal; }
+    .project h3 { margin-bottom: 0.5rem; }
+    .project p { margin: 0.7rem 0; }
+    .project ul { margin: 0.5rem 0; padding-left: 1.3rem; }
+    .project li { margin: 0.4rem 0; }
+  </style>
 </head>
-<body class="pagina">
-  <a href="index.html">← Torna alla homepage</a>
-  <h1>Progetti di ricerca</h1>
-  <p>Pagina da completare.</p>
+<body>
+  <a class="back" href="index.html">← Back to homepage</a>
+  <main class="research-page">
+    <header class="page-title">
+      <h1>Research projects</h1>
+      <p>Projects I'm currently working on.</p>
+    </header>
+
+    <article class="project">
+      <span class="tag">✦ Current project / EU research ✦</span>
+      <h2>TURING</h2>
+      <p>TURING is a European project focused on physics-informed AI.</p>
+      <p>My work focuses on model compression for the CERN and Météo-France use cases.</p>
+      <h3>My focus</h3>
+      <ul>
+        <li>Physics-informed AI</li>
+        <li>Model compression</li>
+        <li>CERN and Météo-France use cases</li>
+      </ul>
+    </article>
+  </main>
 </body>
 </html>

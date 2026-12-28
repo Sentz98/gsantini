@@ -1,14 +1,169 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contatti</title>
+  <title>Contact</title>
   <link rel="stylesheet" href="home.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    .back { color: #e2f5ff; }
+    .back:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
+    .contact-page {
+      max-width: 1000px;
+      margin: 3rem auto;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-title p {
+      display: inline-block;
+      margin: 0;
+      padding: 5px 12px;
+      color: #18384b;
+      background: #d3efbf;
+      transform: rotate(-2deg);
+    }
+
+    .page-title h1 {
+      margin: 0.6rem 0;
+      font-size: clamp(3rem, 11vw, 6rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      font-style: Cordata;
+      text-shadow: 3px 3px #142c41, -2px 2px #142c41;
+    }
+
+    .page-title .subtitle { display: block; background: none; color: white; transform: none; }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .portrait-card {
+      margin: 0;
+      padding: 14px;
+      color: #20394a;
+      background: #f7f4e8;
+      border: 2px solid #20394a;
+      box-shadow: 8px 8px #18394d;
+      transform: rotate(-2deg);
+    }
+
+    .portrait-card img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: #b6d6c6 url("img/dotcrosslight.png") repeat;
+      border: 1px solid #20394a;
+    }
+
+    .portrait-card figcaption {
+      padding: 12px 0 2px;
+      text-align: center;
+    }
+
+    .stamp {
+      display: inline-block;
+      padding: 5px 9px;
+      color: #a44f35;
+      border: 2px dashed #a44f35;
+      text-transform: uppercase;
+      transform: rotate(3deg);
+    }
+
+    .card {
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      color: #20394a;
+      background: #fffdf3;
+      outline: 1px dotted white;
+      outline-offset: 5px;
+      box-shadow: 7px 7px #18394d;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.7rem;
+      font-weight: normal;
+    }
+
+    .card p { margin: 0.6rem 0; }
+    .tag { color: #995038; text-transform: uppercase; }
+    .email-row { padding: 0.8rem 0; border-top: 1px dashed #75919a; }
+    .email-row strong { display: block; }
+    .email-row span { color: #4b6067; }
+    .card a { color: #09537a; }
+    .card a:focus-visible { outline: 2px solid #09537a; outline-offset: 3px; }
+
+    .page-footer {
+      margin: 2rem 0 0;
+      text-align: center;
+      color: #e2f5ff;
+    }
+
+    @media (max-width: 700px) {
+      .contact-page { margin-top: 2rem; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .portrait-card { max-width: 360px; margin: 0 auto; }
+      .page-title { margin-bottom: 2rem; }
+    }
+  </style>
 </head>
-<body class="pagina">
-  <a href="index.html">← Torna alla homepage</a>
-  <h1>Contatti</h1>
-  <p>Pagina da completare.</p>
+<body>
+  <a class="back" href="index.html">← Back to homepage</a>
+
+  <main class="contact-page">
+    <header class="page-title">
+      <!-- <p>✦ Incoming transmission ✦</p> -->
+      <h1>Contacts</h1>
+    </header>
+
+    <div class="contact-layout">
+      <figure class="portrait-card">
+        <img src="img/Fototessera_Santini.png" alt="Gabriele Santini">
+        <figcaption>
+          <strong>Gabriele Santini</strong><br>
+          <!-- <span class="stamp">Human, probably</span> -->
+        </figcaption>
+      </figure>
+
+      <div>
+        <section class="card">
+          <span class="tag">01 / The backstory</span>
+          <h2>Researcher by day...</h2>
+          <p>Hi, I'm Gabriele! I studied at the University of Bergamo and the University of Trento, and currently working at Fondazione Bruno Kessler (FBK).</p>
+          <p>I'm interested in TinyML, caving, the outdoors, mountaineering and rescue. Small machines, big adventures.</p>
+        </section>
+
+        <section class="card">
+          <span class="tag">02 / Send a message</span>
+          <h2>Find me in the inbox</h2>
+          <p>Research question or a good cave story? Pick your frequency.</p>
+          <div class="email-row">
+            <strong>✉ Work</strong>
+            <span>gsantini@fbk.eu</span>
+          </div>
+          <div class="email-row">
+            <strong>✉ Personal</strong>
+            <span>gabrielesantini98@gmail.com</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="page-footer">✦ Thanks for stopping by. Signal received! ✦</p>
+  </main>
 </body>
 </html>

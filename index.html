@@ -1,36 +1,147 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>La mia homepage</title>
+  <title>My homepage</title>
   <link rel="stylesheet" href="home.css">
+  <style>.sfondo {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1400px;
+  aspect-ratio: 16 / 9;
+  margin: 30px auto;
+  background: url("img/sfondo.png") center / cover no-repeat padding-box,
+    #102d45;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 33px 33px 32px 32px;
+  border-image-slice: 33 33 32 32;
+  border-image-width: 33px 33px 32px 32px;
+  border-image-repeat: round;
+  border-image-source: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFkAAABZBAMAAACnJZWcAAAAElBMVEWJl1sAAADGj4NQaZ2JobfBSFWLRNBsAAAAAnRSTlP/AOW3MEoAAAIASURBVHjalJCBaUQxDEP7R5BjD2BvYH4XME0HMDT7r1LdHdD/C0BOCFDMizD+eE8H9kU6HI7YMmkPCfEd+9vdgk0JSAPb53h2H9gRwefepM8EpRPUOP9nzAIIvro5ozlrjs+kb1mn8e/hDxqkU/CgzbQYfOQta3XPS7dEDKDMUMgIz1tWdOvf3ikiSLVlSwfcfVwzavXqet3ESUeEn7PR+PkSPsY1f37DYPXbfhndOAzDMBQ3gi5epOgK3X+mfuSBRSDKkPIdIx/GocfQT7Riz7RHvudM+ryHtRSTiCO2Y11zsqKOImLyrVfZgVExYRnFjgGCtEFU7EYAyzf4C22KJyaU9t/vRoIhbWITYYGcoXvJt7T/MhBpi4l8m1/Ld2Lifm2YwLvQhjdMqGXlm1pKm9iY4vPHpZzon0ttXg0TjJW+WRbaLLpiAjJ8A7TWphwwoVilb0qNNkEomRAjfDe1YdLyfZNJkzdMOrW8m5NmBmHSyvfNvdPclzBp7HnTTzyTp59cx9NP/Hen7idmbPpJuMf3E/8trvqJ1y77Sdhh+smxOZ/knKzYjFMMJrzKnKiYYxRtlpFPa8yBgG8Q5ZMgcwDDBPz5lMmc4qFNadMJlnmcwcA3sfm80+mYOaGDyUy773vOZMa7XcvhXWp+T2sOfEfn+d1dOw9314H28M49G19ehGJwb4DraAAAAABJRU5ErkJggg==");
+  image-rendering: pixelated;
+}
+
+.oggetto {
+  position: absolute;
+  width: 24%;
+  color: #233;
+  text-align: center;
+  text-decoration: none;
+}
+
+.oggetto img {
+  display: block;
+  width: 100%;
+  image-rendering: auto;
+  transition: transform 0.2s;
+}
+
+.oggetto:hover img,
+.oggetto:focus-visible img {
+  transform: rotate(3deg);
+}
+
+.oggetto:focus-visible {
+  outline: 2px solid teal;
+  outline-offset: 4px;
+}
+
+.oggetto span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  color: white;
+  font-size: clamp(0.9rem, 2vw, 2rem);
+  text-shadow: 1px 1px black, -1px 1px black, 1px -1px black, -1px -1px black;
+}
+
+.oggetto:hover span,
+.oggetto:focus-visible span {
+  opacity: 1;
+}
+
+.prima-riga {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.prima-riga .oggetto {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 25%;
+  max-width: 200px;
+}
+
+.presentazione {
+  max-width: 700px;
+  margin: 40px auto;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Cambia queste percentuali per spostare le immagini sullo sfondo. */
+.personali { top: 80%; left: 20%; width: 16%; }
+
+.pagina {
+  max-width: 700px;
+  margin: 40px auto;
+}
+
+@media (max-width: 600px) {
+  .sfondo { aspect-ratio: 1 / 1; }
+  .oggetto { width: 35%; }
+  .contatti, .ricerca, .personali { width: 28%; }
+  .pubblicazioni, .personali { left: 55%; }
+  .ricerca { left: 10%; }
+}
+
+@media (hover: none) {
+  .oggetto span { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oggetto img { transition: none; }}
+</style>
 </head>
 <body>
   <header>
     <h1>Gabriele Santini</h1>
-    <p>TinyML Research, caving, outdoor, mountaneering, rescue</p>
+    <p>TinyML research, caving, outdoors, mountaineering, rescue</p>
   </header>
 
-  <main class="sfondo">
+  <nav class="prima-riga" aria-label="Main links">
+    <a class="oggetto contatti" href="contatti.html">
+      <img src="img/Fototessera_Santini.png" alt="">
+      <span>Contact</span>
+    </a>
+
     <a class="oggetto pubblicazioni" href="pubblicazioni.html">
       <img src="img/Liji_2.png" alt="">
-      <span>Pubblicazioni</span>
+      <span>Publications</span>
     </a>
 
     <a class="oggetto ricerca" href="progetti-ricerca.html">
       <img src="img/esp32.png" alt="">
-      <span>Progetti di ricerca</span>
+      <span>Research projects</span>
     </a>
+  </nav>
 
+  <p class="presentazione">Click the tent to venture into my personal projects.</p>
+
+  <main class="sfondo">
     <a class="oggetto personali" href="progetti-personali.html">
-      <img src="img/stambecco.png" alt="">
-      <span>Progetti personali</span>
-    </a>
-
-    <a class="oggetto contatti" href="contatti.html">
-      <img src="img/Fototessera_Santini.png" alt="">
-      <span>Contatti</span>
+      <span>Personal projects</span>
     </a>    
   </main>
 </body>
