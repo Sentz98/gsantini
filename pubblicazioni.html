@@ -33,21 +33,28 @@
 
     .publication, .filters {
       margin: 6px;
-      padding: 12px;
       color: #233;
       background: rgba(255, 255, 255, 0.93);
       outline: 1px dotted white;
     }
 
-    .publication {
+    .filters { padding: 12px; }
+
+    .publication a {
       display: grid;
-      grid-template-columns: 4rem 1fr 6rem;
-      gap: 10px;
-      align-items: start;
+      grid-template-columns: 4rem minmax(0, 1fr);
+      gap: 4px 10px;
+      padding: 16px;
+      color: #233;
+      text-decoration: none;
     }
 
-    .publication small { opacity: 0.75; }
-    .publication p { margin: 0; }
+    .publication a:hover,
+    .publication a:focus-visible { background: #d1ded8; }
+    .publication a:focus-visible { outline: 2px solid #09537a; outline-offset: -3px; }
+    .publication .year { grid-row: span 3; color: #526b70; }
+    .publication .title { color: #09537a; font-size: 1.15rem; text-decoration: underline; }
+    .publication .details { color: #526b70; }
     .filters fieldset { border: 0; margin: 0; padding: 0; }
     .filters legend { margin-bottom: 10px; }
     .filters label { display: block; margin: 8px 0; cursor: pointer; }
@@ -74,7 +81,8 @@
     @media (max-width: 700px) {
       .layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
       .filters { grid-row: 1; }
-      .publication { grid-template-columns: 1fr; gap: 4px; }
+      .publication a { grid-template-columns: 1fr; }
+      .publication .year { grid-row: auto; }
     }
   </style>
 </head>
@@ -85,9 +93,12 @@
     <ul class="publications">
 
       <li class="publication conference">
-        <small>2025</small>
-        <p>Example publication title — add authors and details here.</p>
-        <small>BiVision ICCV workshop</small>
+        <a href="https://openaccess.thecvf.com/content/ICCV2025W/BiVision/papers/Santini_Probabilistic_dynamic_quantization_for_memory_constrained_devices_ICCVW_2025_paper.pdf">
+          <span class="year">2025</span>
+          <span class="title">Probabilistic Dynamic Quantization for Memory Constrained Devices</span>
+          <span class="details">Gabriele Santini, Francesco Paissan, Elisabetta Farella</span>
+          <span class="details">ICCV2025W · PDF ↗</span>
+        </a>
       </li>
 
       <li class="empty-journal">
